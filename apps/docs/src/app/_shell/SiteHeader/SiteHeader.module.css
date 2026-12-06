@@ -83,7 +83,7 @@ a.brand {
   --icon-size: var(--size-icon-sm);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .headerInner {
     grid-template-columns: auto auto 1fr;
     column-gap: var(--space-3);
@@ -131,7 +131,7 @@ a.brand {
   top: -1px;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .brandMark {
     top: -2px;
   }

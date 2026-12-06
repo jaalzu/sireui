@@ -79,7 +79,7 @@
   box-shadow: var(--shadow-large);
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 40rem) {
   .searchButton {
     height: calc(var(--size-control-sm) + var(--space-1));
     width: 16rem;
