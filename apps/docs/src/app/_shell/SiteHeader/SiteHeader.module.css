@@ -126,7 +126,7 @@ a.brand {
   display: inline-flex;
   align-items: center;
   position: relative;
-  top: 1px;
+  top: -1px;
 }
 
 @media (min-width: 48rem) {
@@ -150,6 +150,7 @@ a.brand {
   /* El link ocupa toda la altura del header: no hay zona muerta. */
   .navList li .navLink {
     height: 100%;
+    padding-top: 2px;
     border-radius: 0;
     font-size: var(--font-size-16);
     --btn-bg-hover: transparent;

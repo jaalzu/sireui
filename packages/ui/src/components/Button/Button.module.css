@@ -170,6 +170,7 @@
   --btn-bg: var(--color-danger-solid);
   --btn-fg: var(--color-on-danger-solid-foreground);
   --btn-bg-hover: var(--color-danger-solid-hover);
+  --btn-press-filter: brightness(1.08);
 }
 
 .xs {

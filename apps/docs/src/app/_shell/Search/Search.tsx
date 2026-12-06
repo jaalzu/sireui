@@ -6,6 +6,7 @@ import {
   Mark } from "@/app/_shell/Logo/Logo";
 import { useRouter } from "next/navigation";
 import {
+  Fragment,
   useEffect,
   useId,
   useMemo,
@@ -14,7 +15,7 @@ import {
   useSyncExternalStore,
   } from "react";
 import { Button, Kbd, VisuallyHidden } from "@sireui/ui";
-import { ArrowDownIcon, ArrowUpIcon, CodeIcon, FileTextIcon, LayoutIcon, MagnifyingGlassIcon, PuzzlePieceIcon, XIcon } from "@/icons";
+import { ArrowDownIcon, ArrowUpIcon, CodeIcon, FileTextIcon, LayoutIcon, MagnifyingGlassIcon, PuzzlePieceIcon } from "@/icons";
 import styles from "./Search.module.css";
 
 /** Glyph that stands in for each result group. The label stays for assistive technology. */
@@ -50,9 +51,11 @@ function score(item: SearchItem, q: string): number {
 export function Search({
   items,
   fullWidth = false,
+  onSelect,
 }: {
   items: SearchItem[];
   fullWidth?: boolean;
+  onSelect?: () => void;
 }) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -82,6 +85,7 @@ export function Search({
   function go(item: SearchItem | undefined) {
     if (!item) return;
     dialog.current?.close();
+    onSelect?.();
     router.push(item.href);
   }
 
@@ -124,22 +128,77 @@ export function Search({
       ?.scrollIntoView({ block: "nearest" });
   }, [active, listId]);
 
+  if (fullWidth) {
+    return (
+      <div className={styles.inlineSearch}>
+        <div className={styles.inlineSearchBox}>
+          <MagnifyingGlassIcon size="sm" className={styles.inlineSearchIcon} />
+          <input
+            type="search"
+            role="combobox"
+            aria-expanded={query.trim().length > 0}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-label="Search the documentation"
+            placeholder="Search documentation"
+            spellCheck={false}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActive(0);
+            }}
+            onKeyDown={onInputKey}
+            className={styles.searchInput}
+          />
+        </div>
+        {query.trim().length > 0 && (
+          <ul id={listId} role="listbox" aria-label="Results" className={styles.inlineSearchResults}>
+            {results.length === 0 ? (
+              <li className={styles.searchEmpty}>No results for &ldquo;{query.trim()}&rdquo;</li>
+            ) : (
+              results.map((item, i) => {
+                const GroupIcon = groupIcons[item.group];
+                return (
+                  <li
+                    key={`${item.href}-${item.label}`}
+                    id={`${listId}-${i}`}
+                    role="option"
+                    aria-selected={i === active}
+                    data-active={i === active ? "" : undefined}
+                    className={styles.searchItem}
+                    onMouseMove={() => setActive(i)}
+                    onClick={() => {
+                      setQuery("");
+                      go(item);
+                    }}
+                  >
+                    <span className={styles.searchGroup}>
+                      {GroupIcon ? <GroupIcon size="md" /> : null}
+                      <VisuallyHidden>{item.group}</VisuallyHidden>
+                    </span>
+                    <span className={styles.searchLabel}>{item.label}</span>
+                  </li>
+                );
+              })
+            )}
+          </ul>
+        )}
+      </div>
+    );
+  }
+
   return (
     <>
       <button
         type="button"
-        className={
-          fullWidth
-            ? `${styles.searchButton} ${styles.searchButtonFull}`
-            : styles.searchButton
-        }
+        className={styles.searchButton}
         onClick={open}
       >
         <MagnifyingGlassIcon size="md" className={styles.searchIcon} />
         <span className={styles.searchText}>Search documentation</span>
         <span className={styles.searchKeys} aria-hidden="true">
-          <Kbd size="sm">{mod}</Kbd>
-          <Kbd size="sm">K</Kbd>
+          <Kbd size="xs">{mod}</Kbd>
+          <Kbd size="xs">K</Kbd>
         </span>
       </button>
       <dialog
@@ -172,14 +231,6 @@ export function Search({
             onKeyDown={onInputKey}
             className={styles.searchInput}
           />
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label="Close search"
-            className={styles.closeButton}
-            startIcon={<XIcon />}
-            onClick={() => dialog.current?.close()}
-          />
         </div>
         <ul
           id={listId}
@@ -189,23 +240,30 @@ export function Search({
         >
           {results.map((item, i) => {
             const GroupIcon = groupIcons[item.group];
+            const showGroup = i === 0 || results[i - 1]?.group !== item.group;
             return (
-              <li
-                key={`${item.href}-${item.label}`}
-                id={`${listId}-${i}`}
-                role="option"
-                aria-selected={i === active}
-                data-active={i === active ? "" : undefined}
-                className={styles.searchItem}
-                onMouseMove={() => setActive(i)}
-                onClick={() => go(item)}
-              >
-                <span className={styles.searchLabel}>{item.label}</span>
-                <span className={styles.searchGroup}>
-                  {GroupIcon ? <GroupIcon size="md" /> : null}
-                  <VisuallyHidden>{item.group}</VisuallyHidden>
-                </span>
-              </li>
+              <Fragment key={`${item.href}-${item.label}`}>
+                {showGroup && (
+                  <li role="presentation" className={styles.searchSection}>
+                    {item.group}
+                  </li>
+                )}
+                <li
+                  id={`${listId}-${i}`}
+                  role="option"
+                  aria-selected={i === active}
+                  data-active={i === active ? "" : undefined}
+                  className={styles.searchItem}
+                  onMouseMove={() => setActive(i)}
+                  onClick={() => go(item)}
+                >
+                  <span className={styles.searchGroup}>
+                    {GroupIcon ? <GroupIcon size="md" /> : null}
+                    <VisuallyHidden>{item.group}</VisuallyHidden>
+                  </span>
+                  <span className={styles.searchLabel}>{item.label}</span>
+                </li>
+              </Fragment>
             );
           })}
         </ul>

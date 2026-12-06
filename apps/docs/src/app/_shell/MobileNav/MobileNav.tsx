@@ -55,7 +55,11 @@ export function MobileNav({
         <BaseDialog.Popup className={styles.menuPanel}>
           <div className={styles.menuTopRow}>
             <div className={styles.menuSearch}>
-              <Search items={searchItems} fullWidth />
+              <Search
+                items={searchItems}
+                fullWidth
+                onSelect={() => setOpen(false)}
+              />
             </div>
             <ThemeSwitcher />
           </div>

@@ -3,14 +3,81 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-block: clamp(var(--space-12), 9vw, 6rem) var(--space-20);
+  padding-block: clamp(var(--space-12), 6vw, 6rem) calc(var(--space-20) + 3rem);
   text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  padding: 1px var(--space-2);
+  border: var(--border-width-thin) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  color: var(--color-secondary-foreground);
+  font-size: var(--text-body-sm-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body-sm-line);
+}
+
+.eyebrowLabel {
+  white-space: nowrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brandIcon {
+  display: block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Texto siempre visible, sin animación */
+.brandText {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brandTextInner {
+  white-space: nowrap;
+  padding-inline-start: var(--space-1);
+}
+
+.brandDark {
+  display: none;
+}
+
+:global([data-theme="dark"]) .brandLight {
+  display: none;
+}
+
+:global([data-theme="dark"]) .brandDark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .brandLight {
+    display: none;
+  }
+  :global(html:not([data-theme="light"])) .brandDark {
+    display: block;
+  }
+}
+
+.heroSeparator {
+  color: var(--color-tertiary-foreground);
+  opacity: 0.6;
 }
 
 .heroTitle {
   max-width: 30ch;
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(2.5rem, 6vw, 3.25rem);
   line-height: 1.08;
   font-weight: var(--font-weight-semibold);
   letter-spacing: -0.035em;
@@ -45,6 +112,10 @@
 }
 
 .heroMuted {
+  color: var(--color-secondary-foreground);
+}
+
+.heroSeparator {
   color: var(--color-secondary-foreground);
 }
 

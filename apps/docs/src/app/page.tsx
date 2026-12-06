@@ -8,15 +8,51 @@ export default function Home() {
     <>
       <div className={shell.wrap}>
         <section className={landing.hero} aria-labelledby="hero-title">
+          <p className={landing.eyebrow}>
+            <span className={landing.eyebrowLabel}>Built on</span>
+            <span className={landing.brand}>
+              <img
+                src="/brands/react_light.svg"
+                alt=""
+                className={`${landing.brandIcon} ${landing.brandLight}`}
+              />
+              <img
+                src="/brands/react_dark.svg"
+                alt=""
+                className={`${landing.brandIcon} ${landing.brandDark}`}
+              />
+              <span className={landing.brandText}>
+                <span className={landing.brandTextInner}>React</span>
+              </span>
+            </span>
+
+            <span className={landing.brand}>
+              <img
+                src="/brands/base-ui.svg"
+                alt=""
+                className={`${landing.brandIcon} ${landing.brandLight}`}
+              />
+              <img
+                src="/brands/base-ui-dark.svg"
+                alt=""
+                className={`${landing.brandIcon} ${landing.brandDark}`}
+              />
+              <span className={landing.brandText}>
+                <span className={landing.brandTextInner}>Base UI</span>
+              </span>
+            </span>
+          </p>
           <h1 id="hero-title" className={landing.heroTitle}>
             Ready-to-use foundations for your design system.
           </h1>
           <p className={landing.heroLead}>
-            Composable and accessible. Create your own library, your way. Made
-            for humans and <span className={landing.heroMuted}>agents.</span>
+            Clean and accessible components, semantic tokens, and agent-ready
+            specs.
           </p>
           <div className={landing.heroActions}>
-            <Button href="/docs/installation" pill>Get started</Button>
+            <Button href="/docs/installation" pill>
+              Get started
+            </Button>
             <Button href="/docs/components" variant="secondary" pill>
               View components
             </Button>

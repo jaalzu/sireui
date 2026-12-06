@@ -1,6 +1,7 @@
 .themeButton {
   padding-inline: 0;
-  width: var(--size-control-md);
+  width: calc(var(--size-control-md) + 2px);
+  height: calc(var(--size-control-md) + 2px);
   border-color: var(--color-border-strong);
   /* Hover fills with the border color so the face and the ring read as one solid circle. */
   --btn-bg-hover: var(--color-border-strong);

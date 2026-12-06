@@ -774,6 +774,13 @@
           "description": "Fully rounded shape (`--radius-full`). Inside `ButtonGroup` only the outer corners keep it."
         },
         {
+          "name": "pressScale",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Scales the button down slightly while pressed. By default, pressing only shifts the color."
+        },
+        {
           "name": "render",
           "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState>",
           "required": false,
@@ -1646,6 +1653,13 @@
               "required": false,
               "default": "true",
               "description": "Whether the component renders a native `<button>` element when replacing it\nvia the `render` prop.\nSet to `false` if the rendered element is not a button (for example, `<div>`)."
+            },
+            {
+              "name": "pressScale",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Scales the button down slightly while pressed. By default, pressing only shifts the color."
             },
             {
               "name": "render",
