@@ -152,7 +152,7 @@
       "props": [
         {
           "name": "size",
-          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
           "required": false,
           "default": "md",
           "description": "Visual size of the key."

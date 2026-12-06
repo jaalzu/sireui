@@ -4,7 +4,7 @@ import styles from "./Kbd.module.css";
 
 export type KbdProps = Omit<ComponentProps<"kbd">, "color" | "size"> & {
   /** Visual size of the key. @default "md" */
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "xs" | "sm" | "md" | "lg" | "xl";
   /** Surface treatment. @default "default" */
   variant?: "default" | "inverted";
 };

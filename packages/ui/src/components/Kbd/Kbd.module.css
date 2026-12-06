@@ -32,6 +32,10 @@
 }
 .kbd[data-single="true"][data-size="lg"] { font-size: var(--font-size-18); }
 .kbd[data-single="true"][data-size="xl"] { font-size: var(--font-size-24); }
+.kbd[data-size="xs"] {
+  --_kbd-size: var(--size-icon-xs);
+  font-size: var(--font-size-10);
+}
 .kbd[data-size="sm"] { --_kbd-size: var(--size-icon-sm); }
 .kbd[data-size="lg"] { --_kbd-size: var(--size-icon-lg); }
 .kbd[data-size="xl"] { --_kbd-size: var(--size-icon-xl); }
