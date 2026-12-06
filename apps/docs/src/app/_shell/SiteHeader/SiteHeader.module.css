@@ -5,9 +5,11 @@
   background: var(--color-page-translucent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  /* Línea suave inferior */
+  /* Línea suave inferior con leve luz hacia abajo */
   border-bottom: 1px solid
     color-mix(in srgb, var(--color-border-strong) 45%, transparent);
+  box-shadow: 0 2px 12px -2px
+    color-mix(in srgb, var(--color-border-strong) 18%, transparent);
   transition: transform var(--motion-duration-slow)
     var(--motion-easing-standard);
 }
