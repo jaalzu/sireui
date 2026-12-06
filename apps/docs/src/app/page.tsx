@@ -43,11 +43,13 @@ export default function Home() {
             </span>
           </p>
           <h1 id="hero-title" className={landing.heroTitle}>
-            Ready-to-use foundations for your design system.
+            Where your design system begins.
           </h1>
           <p className={landing.heroLead}>
             Clean and accessible components, semantic tokens, and agent-ready
             specs.
+            <br />
+            Build interfaces that stay consistent as you theme and scale them.
           </p>
           <div className={landing.heroActions}>
             <Button href="/docs/installation" pill>
