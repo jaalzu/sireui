@@ -42,9 +42,9 @@ export default function Home() {
               </span>
             </span>
           </p>
-          <h1 id="hero-title" className={landing.heroTitle}>
+          <Heading as="h1" size={1} id="hero-title" className={landing.heroTitle}>
             Where your design system begins.
-          </h1>
+          </Heading>
           <p className={landing.heroLead}>
             Clean and accessible components, semantic tokens, and agent-ready
             specs.
@@ -52,10 +52,10 @@ export default function Home() {
             Build interfaces that stay consistent as you theme and scale them.
           </p>
           <div className={landing.heroActions}>
-            <Button href="/docs/installation" pill>
+            <Button href="/docs/installation" size="lg" pill>
               Get started
             </Button>
-            <Button href="/docs/components" variant="secondary" pill>
+            <Button href="/docs/components" variant="secondary" size="lg" pill>
               View components
             </Button>
           </div>
